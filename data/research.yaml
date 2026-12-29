@@ -1,0 +1,13 @@
+# Research areas. Fields: title, text.
+- title: Weather-to-climate prediction and AI emulators
+  text: Machine-learned models that forecast weather or emulate climate models, and hybrid models that combine learned and physical components.
+- title: Data assimilation and inverse modeling
+  text: Combining observations with models to estimate the state of the Earth system, its parameters and their uncertainty.
+- title: Earth observation, remote sensing and sensor data
+  text: Learning from satellite, airborne, uncrewed and ground-based measurements, from instrument design to retrieval and analysis.
+- title: Extreme weather, wildfire, water and climate risk
+  text: Prediction and risk assessment for hazards and water resources, developed with the people who use the results.
+- title: Physics-informed machine learning and mathematical foundations
+  text: Methods that respect physical laws, quantify uncertainty and explain when learned models can be trusted.
+- title: High-performance computing and software infrastructure
+  text: Efficient hardware, scalable training and simulation, and open, reproducible software.

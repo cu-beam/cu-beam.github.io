@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{{ site.Params.short_title }}</strong>, {{ site.Params.long_name }}<br>University of Colorado Boulder</p>
+    {{ with site.Params.contact_email }}<p>Contact: <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+  </div>
+</footer>

@@ -1,0 +1,36 @@
+baseURL = "https://cu-beam.github.io/"
+locale = "en-US"
+title = "CU BEAM: Boulder Earth AI and Modeling"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  short_title = "CU BEAM"
+  long_name = "Boulder Earth AI and Modeling"
+  description = "CU BEAM is a campus-wide initiative for research and teaching at the intersection of artificial intelligence and Earth system science at the University of Colorado Boulder."
+  contact_email = ""   # shown in the footer when set
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow inline HTML in Markdown content
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 10
+  [[menus.main]]
+    name = "Research"
+    pageRef = "/research"
+    weight = 20
+  [[menus.main]]
+    name = "People"
+    pageRef = "/people"
+    weight = 30
+  [[menus.main]]
+    name = "News & events"
+    pageRef = "/news"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    pageRef = "/resources"
+    weight = 50

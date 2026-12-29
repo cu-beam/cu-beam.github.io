@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ site.Params.long_name }}</h1>
+    <p class="lede">{{ site.Params.description }}</p>
+  </div>
+  {{ partial "transect.html" . }}
+</section>
+<div class="wrap prose home">
+  <h2>What we plan to do</h2>
+  {{ partial "activities.html" . }}
+  <p>See the <a href="{{ "/research/" | relURL }}">research areas</a> or read <a href="{{ "/about/" | relURL }}">how CU BEAM is organized</a>.</p>
+  {{ with first 3 (where site.RegularPages "Section" "news") }}
+  <h2>News &amp; events</h2>
+  <ul class="news-list">
+    {{ range . }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</div>
+{{ end }}

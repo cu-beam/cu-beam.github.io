@@ -1,0 +1,4 @@
+<dl class="activities">
+  {{ range hugo.Data.activities }}<div><dt>{{ .title }}</dt><dd>{{ .text }}</dd></div>
+  {{ end }}
+</dl>

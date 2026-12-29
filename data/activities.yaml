@@ -1,0 +1,9 @@
+# The four activity areas on the homepage and About page. Fields: title, text.
+- title: Research
+  text: Support early work on climate emulators, data assimilation and extreme-weather risk, including through planned seed grants.
+- title: Education
+  text: Develop pathways such as an AI minor or graduate certificate for Earth applications, with a student organization and annual conference.
+- title: Partnerships
+  text: Build ties with the federal laboratories and environmental organizations in and around Boulder.
+- title: Community
+  text: Connect AI and Earth science across campus through a seminar series, roundtables and a newsletter.

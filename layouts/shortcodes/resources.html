@@ -1,0 +1,8 @@
+{{ with hugo.Data.resources }}
+<ul class="resources">
+  {{ range . }}<li><a href="{{ .url }}">{{ .title }}</a> <span class="meta">({{ .type }})</span>{{ with .text }}<br>{{ . }}{{ end }}</li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="tbd">To be announced. Publications, software, courses and tutorials will be listed here.</p>
+{{ end }}

@@ -1,0 +1,9 @@
+# People shown on the site. ADD SOMEONE ONLY AFTER THEY HAVE AGREED TO BE LISTED:
+# this repository is public, and removed entries remain in its git history.
+#
+# Fields: name, affiliation; optional: beam_role, interests (list), url.
+# Shown in file order: BEAM roles first, then alphabetical by family name.
+- name: Aneesh Subramanian
+  beam_role: Lead
+  affiliation: Department of Atmospheric and Oceanic Sciences
+  url: https://www.colorado.edu/atoc/aneesh-subramanian
