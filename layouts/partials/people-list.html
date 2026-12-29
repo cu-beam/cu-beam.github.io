@@ -1,0 +1,10 @@
+<ul class="people">
+  {{ range . }}
+  <li>
+    <span class="person-name">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</span>
+    {{ with .committee_role }}<span class="person-role">{{ . }}</span>{{ end }}
+    <span class="person-aff">{{ .affiliation }}</span>
+    {{ with .interests }}<span class="person-interests">{{ delimit . "; " }}</span>{{ end }}
+  </li>
+  {{ end }}
+</ul>

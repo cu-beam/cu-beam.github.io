@@ -30,11 +30,18 @@ hugo server         # http://localhost:1313
 
 Open a pull request against `main`. Merging it rebuilds and publishes the site through GitHub Actions.
 
-## Homepage terrain banner
+## Homepage banner
 
-`scripts/make_transect.py` samples USGS 3D Elevation Program data (public domain) along 40° N and
-averages it to grid spacings of 16, 8, 4, 2 and 1 km. The result is stored in `data/transect.json`, so
-the script (which needs NumPy) is only re-run to change the transect.
+The animated map shows a ten-day forecast from ECMWF's machine-learned AIFS model, then CMIP6 climate
+projections by decade (SSP2-4.5), as temperature relative to 1990–2019. The fields are a snapshot in
+`assets/data/region.json`; the page states the forecast's start date. To refresh the forecast:
+
+```sh
+pip install numpy pandas scipy cftime xarray zarr gcsfs
+python scripts/make_banner_data.py --forecast   # about 6 minutes; omit --forecast to rebuild everything
+```
+
+The caption must keep its credits to Open-Meteo, ECMWF and Copernicus ERA5.
 
 ## Font
 
