@@ -4,28 +4,21 @@
   font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
 }
 
-/* Colors come from the BEAM logo: black, gold and ocean blue.
-   --sky/--ground/--on-* paint the homepage terrain banner. */
+/* Colors come from the BEAM logo: black, gold and ocean blue. */
 :root {
   color-scheme: light;
   --bg: #ffffff; --text: #17181a; --muted: #565a60; --border: #d8dbdf; --accent: #0a4fa0;
-  --sky: #f5b335; --on-sky: #000000; --ground: #000000; --on-ground: #ffffff;
-  --line: #ffffff; --line-edge: #000000;
   --maxw: 66rem;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #12161a; --text: #e9ebed; --muted: #a3aab2; --border: #313840; --accent: #8fc0f5;
-  --sky: #10243c; --on-sky: #ffffff; --ground: #f5b335; --on-ground: #000000;
-  --line: #ffffff; --line-edge: #000000;
 }
 /* Same values as above, for visitors whose OS is dark and who have not used the toggle */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #12161a; --text: #e9ebed; --muted: #a3aab2; --border: #313840; --accent: #8fc0f5;
-    --sky: #10243c; --on-sky: #ffffff; --ground: #f5b335; --on-ground: #000000;
-    --line: #ffffff; --line-edge: #000000;
   }
 }
 
@@ -65,36 +58,29 @@ nav a[aria-current="page"] { font-weight: 650; box-shadow: inset 0 -3px #f5b335;
   .header-inner nav { order: 3; flex-basis: 100%; margin-left: 0; }
 }
 
-/* Homepage banner: text in the sky, terrain below, controls in the ground */
-.hero { background: var(--sky); color: var(--on-sky); padding-top: clamp(2rem, 5vw, 4rem); }
+/* Homepage banner: black in both themes, so the streak colors read the same */
+.hero { background: #000; color: #fff; padding-top: clamp(2rem, 5vw, 3.75rem); }
 .hero h1 { font-size: clamp(2.3rem, 7vw, 4.75rem); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -.02em; max-width: 13ch; margin: 0 0 1.25rem; }
 .lede { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.45; max-width: 44ch; margin: 0; }
-.transect { margin: 0; }
-.transect svg { display: block; width: 100%; height: clamp(9rem, 24vw, 21rem); }
-.cells { fill: var(--ground); }
-.profile, .profile-edge { fill: none; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.profile-edge { stroke: var(--line-edge); stroke-width: 5; }
-.profile { stroke: var(--line); stroke-width: 2; }
-.ground { background: var(--ground); color: var(--on-ground); padding: .5rem 0 1.75rem; margin-top: -1px; }
-.places { position: relative; display: flex; justify-content: space-between; padding: 0 20px; font-size: .9rem; }
-.boulder { position: absolute; left: 58.7%; transform: translateX(-50%); font-weight: 700; }  /* 105.28 W on the transect */
-.transect fieldset { border: 0; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.transect legend { float: left; margin-right: .75rem; padding: 0; font-weight: 650; }
-.transect label { position: relative; cursor: pointer; }
-.transect input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.transect label span { display: block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: 4px; }
-.transect input:checked + span { background: var(--on-ground); color: var(--ground); font-weight: 650; }
-.transect input:focus-visible + span { outline: 3px solid #8fc0f5; outline-offset: 2px; }
-:root[data-theme="dark"] .transect input:focus-visible + span { outline-color: #0a4fa0; }
-.readout { margin-top: .9rem; }
-.readout p { margin: 0; }
-.transect figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.5; max-width: 75ch; }
-.transect figcaption a { color: inherit; }
-/* Show only the selected grid */
-.cells, .readout p { display: none; }
-.transect:has(#dx-16:checked) .dx-16, .transect:has(#dx-8:checked) .dx-8, .transect:has(#dx-4:checked) .dx-4,
-.transect:has(#dx-2:checked) .dx-2, .transect:has(#dx-1:checked) .dx-1 { display: block; }
-@supports not selector(:has(a)) { .transect .dx-8 { display: block; } .transect fieldset { display: none; } }
+.region { margin: 0; }
+.region canvas { display: block; width: 100%; height: clamp(20rem, 42vw, 44rem); margin-top: 1rem;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.region canvas[hidden] { display: none; }
+.region-panel { padding-top: 1.25rem; padding-bottom: 2rem; }
+.region-controls { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: start; }
+.region-controls[hidden] { display: none; }
+.region-play { min-width: 5.5rem; padding: .5rem 1rem; border: 0; border-radius: 4px; background: #f5b335; color: #000; font: inherit; font-weight: 650; cursor: pointer; }
+.region-time input { display: block; width: 100%; height: 1.5rem; margin: .5rem 0 0; accent-color: #f5b335; cursor: pointer; }
+.region-spans { display: grid; gap: 6px; font-size: .95rem; }
+.region-spans span { border-top: 3px solid #6eb9ff; padding-top: .3rem; }
+.region-spans span + span { border-color: #f0641e; }
+.region-readout { grid-column: 1 / -1; margin: 0; font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.region-key { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; font-size: .9rem; }
+.region-key span { white-space: nowrap; }
+.region-key i { flex: 0 1 16rem; height: .6rem; background: linear-gradient(90deg, #206eeb, #6eb9ff 30%, #f5f2e8 50%, #f5b335 65%, #f0641e 80%, #d61e1e); }
+.region figcaption { margin-top: 1.25rem; font-size: .9rem; line-height: 1.5; max-width: 80ch; color: #c9ccd1; }
+.region figcaption a { color: inherit; }
+.region :focus-visible { outline-color: #8fc0f5; }
 
 /* Text pages */
 .prose { padding-top: 2.5rem; padding-bottom: 4rem; }

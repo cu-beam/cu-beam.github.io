@@ -1,0 +1,26 @@
+{{/* Animated map: AI weather forecast, then climate projections (assets/js/region.js).
+     Data: assets/data/region.json, built by scripts/make_banner_data.py. */}}
+{{ $data := resources.Get "data/region.json" }}
+{{ $d := $data | transform.Unmarshal }}
+{{ $url := ($data | fingerprint).RelPermalink }}
+{{ $js := resources.Get "js/region.js" | minify | fingerprint }}
+{{ $nf := len (where $d.frames "kind" "forecast") }}
+{{ $np := len (where $d.frames "kind" "projection") }}
+<figure class="region" id="region" data-src="{{ $url }}">
+  <canvas role="img" aria-label="Map of Colorado and its neighbors. Streaks follow the wind and are colored by how far the temperature is above or below the 1990 to 2019 average, first for a ten-day AI weather forecast and then for climate projections through the 2090s."></canvas>
+  <div class="wrap region-panel">
+    <div class="region-controls" hidden>
+      <button type="button" class="region-play">Pause</button>
+      <div class="region-time">
+        <input type="range" min="0" max="{{ sub (len $d.frames) 1 }}" step="1" value="0" aria-label="Forecast day or projection decade">
+        <div class="region-spans" style="grid-template-columns: {{ sub $nf 0.5 }}fr {{ sub $np 0.5 }}fr" aria-hidden="true"><span>AI weather forecast</span><span>Climate projections</span></div>
+      </div>
+      <p class="region-readout"></p>
+      <div class="region-key"><span>10 °C colder</span><i></i><span>10 °C warmer</span></div>
+    </div>
+    <figcaption>
+      Color shows temperature relative to the 1990–2019 average. The forecast is a snapshot started on {{ time.Format "2 January 2006" $d.init }} by <a href="https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data">AIFS</a>, the machine-learned weather model of ECMWF; it is not a live forecast. The projections are the average of {{ len $d.models }} <a href="https://wcrp-cmip.org/cmip-phases/cmip6/">CMIP6</a> climate models under a middle emissions pathway (SSP2-4.5), drawn over the 1990–2019 average wind, which is sped up here to show its direction. Forecast data via <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); averages from the Copernicus ERA5 reanalysis.
+    </figcaption>
+  </div>
+</figure>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
