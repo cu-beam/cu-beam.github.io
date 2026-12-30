@@ -1,10 +1,17 @@
 <ul class="people">
   {{ range . }}
+  {{ $name := .name }}
   <li>
-    <span class="person-name">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</span>
-    {{ with .committee_role }}<span class="person-role">{{ . }}</span>{{ end }}
-    <span class="person-aff">{{ .affiliation }}</span>
-    {{ with .interests }}<span class="person-interests">{{ delimit . "; " }}</span>{{ end }}
+    {{ with .photo }}
+    {{ with resources.Get (printf "people/%s" .) }}
+    <img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Portrait of {{ $name }}">
+    {{ else }}{{ errorf "photo %q for %s is not in assets/people/" . $name }}{{ end }}
+    {{ end }}
+    <div>
+      <span class="person-name">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</span>
+      <span class="person-aff">{{ .affiliation }}</span>
+      {{ with .interests }}<span class="person-interests">{{ delimit . "; " }}</span>{{ end }}
+    </div>
   </li>
   {{ end }}
 </ul>

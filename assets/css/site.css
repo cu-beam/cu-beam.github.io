@@ -100,10 +100,11 @@ nav a[aria-current="page"] { font-weight: 650; box-shadow: inset 0 -3px #f5b335;
 .areas h2 { margin: 0; font-size: 1.2rem; }
 .areas p { margin: 0; }
 @media (max-width: 640px) { .areas > section { grid-template-columns: 1fr; } }
-.people { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.75rem 2.5rem; }
+.people { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 2rem 2.5rem; }
+.people li { display: flex; align-items: center; gap: 1.25rem; }
+.people img { flex: none; width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; }
 .people span { display: block; }
 .person-name { font-weight: 700; font-size: 1.12rem; }
-.person-role { font-weight: 600; }
 .person-interests { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
 
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; padding: 1.5rem 0; }

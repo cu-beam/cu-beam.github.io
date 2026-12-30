@@ -1,5 +1,5 @@
-{{ $committee := where hugo.Data.people "committee_role" "!=" nil }}
-{{ $members := where hugo.Data.people "committee_role" nil }}
+{{ $committee := where hugo.Data.people "steering_committee" true }}
+{{ $members := where hugo.Data.people "steering_committee" "!=" true }}
 <h2>Founding steering committee</h2>
 {{ partial "people-list.html" $committee }}
 {{ with $members }}
