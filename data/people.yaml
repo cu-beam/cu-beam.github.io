@@ -1,26 +1,32 @@
 # People shown on the site. ADD SOMEONE ONLY AFTER THEY HAVE AGREED TO BE LISTED:
 # this repository is public, and removed entries remain in its git history.
 #
-# Fields: name, affiliation; optional: committee_role, interests (list), url.
-# Anyone with a committee_role appears under "Founding steering committee"; everyone else
-# under "Members". Shown in file order: keep members alphabetical by family name.
+# Fields: name, affiliation; optional: steering_committee, photo, interests (list), url.
+# Anyone with "steering_committee: true" appears under "Founding steering committee"; everyone
+# else under "Members". Shown in file order: keep members alphabetical by family name.
+# photo: a square image in assets/people/, at least 256 px wide, with the face centered.
 - name: Aneesh Subramanian
-  committee_role: Lead
+  steering_committee: true
+  photo: aneesh-subramanian.jpg
   affiliation: Department of Atmospheric and Oceanic Sciences
   url: https://www.colorado.edu/atoc/aneesh-subramanian
 - name: Will Chapman
-  committee_role: Co-Lead
+  steering_committee: true
+  photo: will-chapman.jpg
   affiliation: Department of Atmospheric and Oceanic Sciences
   url: https://www.colorado.edu/atoc/will-chapman-hehimhis
 - name: Ian Grooms
-  committee_role: Co-Lead
+  steering_committee: true
+  photo: ian-grooms.jpg
   affiliation: Department of Applied Mathematics
   url: https://www.colorado.edu/amath/grooms
 - name: Bri-Mathias Hodge
-  committee_role: Co-Lead
+  steering_committee: true
+  photo: bri-mathias-hodge.jpg
   affiliation: Department of Electrical, Computer and Energy Engineering; Renewable and Sustainable Energy Institute (RASEI)
   url: https://www.colorado.edu/faculty/hodge/
 - name: Esther Rolf
-  committee_role: Co-Lead
+  steering_committee: true
+  photo: esther-rolf.jpg
   affiliation: Department of Computer Science
   url: https://www.colorado.edu/cs/esther-rolf

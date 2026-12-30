@@ -7,7 +7,7 @@ University of Colorado Boulder. Built with [Hugo](https://gohugo.io/), with no e
 
 | To change | Edit |
 |---|---|
-| People | `data/people.yaml` (only people who have agreed to be listed; this repository is public) |
+| People | `data/people.yaml` (only people who have agreed to be listed; this repository is public); photos in `assets/people/` |
 | Research areas | `data/research.yaml` |
 | Activity areas (homepage and About) | `data/activities.yaml` |
 | Publications, software, courses, tutorials | `data/resources.yaml` |
