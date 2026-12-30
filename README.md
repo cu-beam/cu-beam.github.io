@@ -33,11 +33,21 @@ Open a pull request against `main`. Merging it rebuilds and publishes the site t
 ## Homepage banner
 
 The animated map shows a ten-day forecast from ECMWF's machine-learned AIFS model, then CMIP6 climate
-projections by decade (SSP2-4.5), as temperature relative to 1990–2019. The fields are a snapshot in
-`assets/data/region.json`; the page states the forecast's start date. To refresh the forecast:
+projections by decade (SSP2-4.5), as temperature relative to 1990–2019. The page states the forecast's start date.
+
+GitHub Actions fetches a new forecast every day at 12:23 UTC and republishes the site
+(`.github/workflows/deploy.yml`). The new forecast is kept in the Actions cache, not committed, so
+`assets/data/region.json` holds the projections and an older forecast used only if the cache is empty.
+
+- If a refresh fails, the site keeps its last forecast and the run is marked as failed. To retry, open
+  Actions, choose "Deploy site to GitHub Pages", then "Run workflow".
+- GitHub turns off scheduled runs in public repositories after 60 days without repository activity.
+  Turn them back on from the same page.
+
+To rebuild the data by hand:
 
 ```sh
-pip install numpy pandas scipy cftime xarray zarr gcsfs
+pip install -r scripts/requirements.txt
 python scripts/make_banner_data.py --forecast   # about 6 minutes; omit --forecast to rebuild everything
 ```
 

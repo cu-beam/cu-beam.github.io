@@ -11,14 +11,16 @@ climate share one color scale:
   projection  each model's decade minus the same model's own 1990-2019 mean
 (ERA5 climatology: WeatherBench 2. Projections: Pangeo CMIP6 archive on Google Cloud.)
 
-Usage:  pip install numpy pandas scipy cftime xarray zarr gcsfs
+Usage:  pip install -r scripts/requirements.txt
         python scripts/make_banner_data.py            # refresh everything
         python scripts/make_banner_data.py --forecast # new forecast, keep the projections
+The deploy workflow runs the second form every day.
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import http.client
 import json
 import time
 import urllib.parse
@@ -45,11 +47,14 @@ ANON = {"token": "anon"}
 
 
 def encode(a: np.ndarray, scale: float) -> str:
-    """Quantize to int8 and base64-encode."""
-    q = np.rint(a / scale)
-    if not np.isfinite(q).all() or np.abs(q).max() > 127:
-        raise ValueError(f"field outside int8 range: max |x| = {np.nanmax(np.abs(a)):.1f}")
-    return base64.b64encode(q.astype(np.int8).tobytes()).decode()
+    """Quantize to int8 and base64-encode.
+
+    Values are clipped at +/-19 K and +/-25 m/s. Arctic outbreaks can exceed the first limit,
+    but the banner's colors already saturate at 10 K and Boulder's value is stored separately.
+    """
+    if not np.isfinite(a).all():
+        raise ValueError("field has missing values")
+    return base64.b64encode(np.rint(a / scale).clip(-127, 127).astype(np.int8).tobytes()).decode()
 
 
 def frame(kind: str, label: str, t: np.ndarray, u: np.ndarray, v: np.ndarray) -> dict:
@@ -59,9 +64,17 @@ def frame(kind: str, label: str, t: np.ndarray, u: np.ndarray, v: np.ndarray) ->
             "t": encode(t, T_SCALE), "u": encode(u, W_SCALE), "v": encode(v, W_SCALE)}
 
 
-def get_json(url: str) -> object:
-    with urllib.request.urlopen(url, timeout=90) as r:
-        return json.load(r)
+def get_json(url: str, tries: int = 5) -> object:
+    """Fetch JSON, waiting 1, 2, 3... minutes between attempts (rate limits, brief outages)."""
+    for k in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=90) as r:
+                return json.load(r)
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
+            if k == tries:
+                raise
+            print(f"attempt {k} failed ({e}); retrying in {k} min", flush=True)
+            time.sleep(60 * k)
 
 
 def aifs() -> tuple[pd.Timestamp, xr.Dataset]:
