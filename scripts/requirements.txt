@@ -1,0 +1,8 @@
+# For scripts/make_banner_data.py (Python 3.13)
+cftime==1.6.7
+gcsfs==2026.12.0
+numpy==2.6.0
+pandas==3.1.2
+scipy==1.18.1
+xarray==2026.12.0
+zarr==3.5.0

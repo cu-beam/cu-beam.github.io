@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:          # build-only check; deploy runs on main only
-  workflow_dispatch:
+  schedule:
+    - cron: "23 12 * * *"   # daily, once the 06 UTC AIFS run is available (about 11:40 UTC)
+  workflow_dispatch:     # also fetches a new forecast
 
 permissions:
   contents: read
@@ -16,7 +18,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # New forecast for the homepage banner. It goes in the Actions cache rather than a commit,
+  # because main only accepts pull requests.
+  forecast:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - run: python -u scripts/make_banner_data.py --forecast
+      - run: mkdir -p .forecast && cp assets/data/region.json .forecast/region.json
+      - uses: actions/cache/save@v6
+        with:
+          path: .forecast
+          key: forecast-${{ github.run_id }}-${{ github.run_attempt }}
+
   build:
+    needs: forecast
+    if: ${{ !cancelled() }}   # also when the forecast job is skipped or fails
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.165.0   # keep in step with local `hugo version`
@@ -28,6 +55,13 @@ jobs:
           sudo dpkg -i hugo.deb
       - id: pages
         uses: actions/configure-pages@v6
+      - uses: actions/cache/restore@v6
+        with:
+          path: .forecast
+          key: forecast-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: forecast-   # otherwise the most recent one
+      - name: Use the newest forecast
+        run: bash scripts/use_cached_forecast.sh .forecast/region.json
       - name: Build
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v5
@@ -35,7 +69,7 @@ jobs:
           path: ./public
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
     environment:

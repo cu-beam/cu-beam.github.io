@@ -19,7 +19,7 @@
       <div class="region-key"><span>10 °C colder</span><i></i><span>10 °C warmer</span></div>
     </div>
     <figcaption>
-      Color shows temperature relative to the 1990–2019 average. The forecast is a snapshot started on {{ time.Format "2 January 2006" $d.init }} by <a href="https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data">AIFS</a>, the machine-learned weather model of ECMWF; it is not a live forecast. The projections are the average of {{ len $d.models }} <a href="https://wcrp-cmip.org/cmip-phases/cmip6/">CMIP6</a> climate models under a middle emissions pathway (SSP2-4.5), drawn over the 1990–2019 average wind, which is sped up here to show its direction. Forecast data via <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); averages from the Copernicus ERA5 reanalysis.
+      Color shows temperature relative to the 1990–2019 average. The forecast started on {{ time.Format "2 January 2006" $d.init }} and comes from <a href="https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data">AIFS</a>, the machine-learned weather model of ECMWF. It is normally updated once a day and is shown for illustration, not for planning. The projections are the average of {{ len $d.models }} <a href="https://wcrp-cmip.org/cmip-phases/cmip6/">CMIP6</a> climate models under a middle emissions pathway (SSP2-4.5), drawn over the 1990–2019 average wind, which is sped up here to show its direction. Forecast data via <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); averages from the Copernicus ERA5 reanalysis.
     </figcaption>
   </div>
 </figure>
